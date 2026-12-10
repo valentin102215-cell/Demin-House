@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  PLANTILLA MAESTRA DE COTIZACIÓN — BIT3IO
+  ============================================================================
+  CÓMO USAR:
+  1. Duplica este archivo con el nombre del cliente (ej. cliente.html)
+  2. Reemplaza todos los campos marcados con [[DOBLE CORCHETE]]
+  3. Ajusta las 3 opciones de precio según el MANUAL DE PRECIOS
+  4. El bloque "TRATO ESPECIAL" está comentado/oculto por defecto:
+     SOLO se activa si Sergio lo indica para esa cotización. Si no, se deja borrado.
+  5. Sube a GitHub Pages y manda el link por WhatsApp.
+
+  REGLAS (ver MANUAL-MAESTRO-COTIZACIONES.md — documento único y definitivo):
+  - Texto largo: baja de línea tras punto final (usa <span class="br">). Nunca amontonar.
+  - Explica todo término técnico con analogía. El cliente no sabe de webs.
+  - Dinamismo obligatorio: reveal on scroll, hover en cards, pulsos en bullets.
+  - Trato especial: solo si se indica.
+
+  PENDIENTE DE MARCA (decidir una vez y aplicar a todo):
+  El tagline aparece en DOS lugares de este archivo: el header y el footer.
+  En esta cotización dice "Actualización y Desarrollo Empresarial" en ambos.
+  Si se cambia, hay que cambiarlo en los DOS, nunca en uno solo.
+
+  CAMBIOS V2 (septiembre 2026):
+  1. Agregado noindex para que las cotizaciones no salgan en Google.
+  2. Pulsos de bullets ahora escalonan hasta 10 bullets (antes solo 5).
+  3. Prueba de trabajo: quitada la promesa a futuro del bloque de automatización.
+  4. scroll-behavior suave ahora respeta prefers-reduced-motion.
+  5. Referencia al manual corregida.
+  6. El ámbar de aviso (#D99A3A) ya es token oficial: var(--ambar).
+  ============================================================================
+-->
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PRIVACIDAD: las cotizaciones viven en GitHub Pages (público) y traen precios y datos del cliente.
+     Esta linea le dice a Google y a las IAs que NO indexen ni guarden esta pagina. NO BORRAR. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Propuesta de Maqueta Funcional — Demin House | Bit3io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#00C896; --verde-soft:rgba(0,200,150,0.1);
+    --morado:#8B5CF6; --cyan:#06B6D4; --dark:#101014;
+    --ambar:#D99A3A;   /* SOLO para la advertencia honesta de la opción más limitada */
+    --rojo:#C25B4E;    /* SOLO para marcar lo que una opción NO incluye. Nunca decorativo */
+    --card:rgba(255,255,255,0.045); --card-2:rgba(255,255,255,0.025);
+    --card-border:rgba(255,255,255,0.09);
+    --txt:#EDEDF2; --txt2:#9A9AA8; --txt3:#6B6B78;
+    --ease:cubic-bezier(0.23,1,0.32,1); --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{
+    font-family:'Bai Jamjuree',sans-serif;color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(circle at 8% 2%, rgba(0,200,150,0.11), transparent 28%),
+      radial-gradient(circle at 94% 14%, rgba(139,92,246,0.10), transparent 30%),
+      radial-gradient(circle at 6% 44%, rgba(6,182,212,0.06), transparent 26%),
+      radial-gradient(circle at 96% 60%, rgba(0,200,150,0.05), transparent 30%),
+      radial-gradient(circle at 50% 96%, rgba(139,92,246,0.07), transparent 34%),
+      var(--dark);
+    background-attachment:fixed;padding:0 18px 70px;overflow-x:hidden;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important;transition:none;}}
+
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;padding:34px 4px 28px;flex-wrap:wrap;gap:14px;}
+  .logo{font-size:33px;font-weight:700;letter-spacing:-.5px;line-height:1;}
+  .logo .b3{color:var(--verde);} .logo .io{color:var(--morado);}
+  .tagline{font-size:10.5px;color:var(--txt2);letter-spacing:2.5px;text-transform:uppercase;margin-top:5px;}
+  .doc-tag{text-align:right;font-size:10.5px;color:var(--txt2);letter-spacing:1.5px;text-transform:uppercase;}
+  .doc-tag .big{display:block;font-size:14px;color:var(--cyan);font-weight:600;letter-spacing:1px;margin-top:4px;}
+
+  .hero-kicker{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--verde);background:var(--verde-soft);border:1px solid rgba(0,200,150,0.22);border-radius:100px;padding:6px 15px;margin-bottom:18px;}
+  h1.hero{font-size:clamp(30px,5.4vw,46px);font-weight:700;line-height:1.1;letter-spacing:-1.4px;margin-bottom:12px;}
+  h1.hero .accent{color:var(--verde);}
+  .hero-sub{font-size:15.5px;color:var(--txt2);max-width:620px;}
+  .meta-line{display:flex;gap:28px;margin-top:28px;font-size:12.5px;color:var(--txt2);flex-wrap:wrap;border-top:1px solid var(--card-border);padding-top:18px;}
+  .meta-line b{color:var(--txt);font-weight:600;display:block;font-size:13.5px;margin-bottom:2px;}
+
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:28px 30px;margin-bottom:16px;backdrop-filter:blur(12px);}
+  .card-lead{background:linear-gradient(135deg, rgba(0,200,150,0.10), rgba(139,92,246,0.06));border:1px solid rgba(0,200,150,0.18);}
+  .section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;font-weight:600;}
+  p{font-size:14px;color:#C8C8D2;margin-bottom:12px;} p:last-child{margin-bottom:0;}
+  p strong{color:var(--txt);font-weight:600;} .verde{color:var(--verde);font-weight:600;}
+  .sec-title{margin:46px 4px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:600;display:flex;align-items:center;gap:10px;}
+  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--card-border),transparent);}
+  .block-head{margin:46px 4px 6px;}
+  h3.block{font-size:clamp(23px,4.2vw,30px);font-weight:700;letter-spacing:-.6px;margin-bottom:6px;}
+  h3.block .accent{color:var(--verde);}
+  .block-sub{font-size:14px;color:var(--txt2);margin-bottom:22px;padding:0 4px;}
+
+  .assets-intro{font-size:14px;color:#C8C8D2;margin-bottom:18px;}
+  .asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media (max-width:720px){.asset-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:460px){.asset-grid{grid-template-columns:1fr;}}
+  .asset{background:var(--card-2);border:1px solid var(--card-border);border-radius:14px;padding:20px 22px;transition:transform .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);}
+  .asset:hover{transform:translateY(-4px);border-color:rgba(0,200,150,0.4);background:var(--verde-soft);box-shadow:0 12px 30px -16px rgba(0,200,150,0.5);}
+  .asset .plat{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);margin-bottom:5px;font-weight:600;}
+  .asset .val{font-size:14px;color:var(--txt);font-weight:600;line-height:1.3;}
+  .asset .note{font-size:11px;color:var(--txt2);margin-top:3px;line-height:1.35;}
+  .verdict{margin-top:20px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,rgba(139,92,246,0.10),rgba(0,200,150,0.05));border:1px solid rgba(139,92,246,0.22);}
+  .verdict p{margin-bottom:11px;font-size:13.5px;line-height:1.6;} .verdict p:last-child{margin-bottom:0;}
+
+  .opts{display:flex;flex-direction:column;gap:16px;}
+  .opt{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:26px 28px;position:relative;display:grid;grid-template-columns:1fr 1.35fr;gap:26px;align-items:start;transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);}
+  .opt:hover{transform:translateY(-3px);box-shadow:0 16px 40px -20px rgba(0,0,0,0.6);}
+  .opt.reco{border:1.5px solid var(--verde);background:linear-gradient(150deg, rgba(0,200,150,0.09), rgba(255,255,255,0.015));box-shadow:0 14px 44px -18px rgba(0,200,150,0.4);}
+  .opt.reco:hover{box-shadow:0 20px 52px -18px rgba(0,200,150,0.5);}
+  .opt-badge{position:absolute;top:-11px;left:28px;background:var(--verde);color:var(--dark);font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 14px;border-radius:100px;}
+  .opt-tier{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt2);margin-bottom:2px;font-weight:600;}
+  .opt.reco .opt-tier{color:var(--verde);}
+  .opt-name{font-size:19px;font-weight:700;letter-spacing:-.4px;margin-bottom:10px;line-height:1.15;}
+  .opt-price{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1;margin-bottom:4px;}
+  .opt-price small{font-size:14px;color:var(--txt2);font-weight:400;letter-spacing:0;}
+  .opt-pago{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+  .opt-tagline{font-size:12.5px;color:var(--txt2);line-height:1.5;border-top:1px solid var(--card-border);padding-top:12px;}
+  .opt-tagline.warn{color:var(--ambar);}
+  .opt-right ul{list-style:none;}
+  .opt-right li{font-size:12.5px;color:#C8C8D2;padding-left:20px;position:relative;margin-bottom:9px;line-height:1.45;} .opt-right li:last-child{margin-bottom:0;}
+  .opt-right li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--txt3);animation:pulseGray 2.6s var(--ease) infinite;}
+  .opt.reco .opt-right li::before{background:var(--verde);box-shadow:0 0 8px rgba(0,200,150,0.6);animation:pulseVerde 2.2s var(--ease) infinite;}
+  .opt-right li.no::before{background:transparent;border:1.5px solid var(--rojo);top:5px;width:8px;height:8px;animation:pulseRojo 2.4s var(--ease) infinite;}
+  .opt-right li.no{color:var(--txt2);}
+  /* Escalonado de pulsos. Cubre hasta 10 bullets: la opción Recomendada casi siempre pasa de 5.
+     Si una lista llegara a tener más de 10, el ciclo se repite desde el bullet 11 y sigue viéndose desfasado. */
+  .opt-right li:nth-child(1)::before{animation-delay:0s;}
+  .opt-right li:nth-child(2)::before{animation-delay:.35s;}
+  .opt-right li:nth-child(3)::before{animation-delay:.7s;}
+  .opt-right li:nth-child(4)::before{animation-delay:1.05s;}
+  .opt-right li:nth-child(5)::before{animation-delay:1.4s;}
+  .opt-right li:nth-child(6)::before{animation-delay:1.75s;}
+  .opt-right li:nth-child(7)::before{animation-delay:.175s;}
+  .opt-right li:nth-child(8)::before{animation-delay:.525s;}
+  .opt-right li:nth-child(9)::before{animation-delay:.875s;}
+  .opt-right li:nth-child(10)::before{animation-delay:1.225s;}
+  @keyframes pulseVerde{0%,100%{transform:scale(1);box-shadow:0 0 8px rgba(0,200,150,0.55);opacity:1;}50%{transform:scale(.6);box-shadow:0 0 2px rgba(0,200,150,0.2);opacity:.55;}}
+  @keyframes pulseGray{0%,100%{transform:scale(1);opacity:.9;}50%{transform:scale(.55);opacity:.4;}}
+  @keyframes pulseRojo{0%,100%{opacity:1;box-shadow:0 0 6px rgba(194,91,78,0.4);}50%{opacity:.4;box-shadow:0 0 0 rgba(194,91,78,0);}}
+  @media (prefers-reduced-motion:reduce){.opt-right li::before,.opt.reco .opt-right li::before,.opt-right li.no::before{animation:none !important;}}
+  .opt-right li b{color:var(--txt);font-weight:600;}
+  .opt-right li span.br{display:block;margin-top:6px;}  /* <-- salto de linea tras punto final */
+  @media (max-width:640px){.opt{grid-template-columns:1fr;gap:18px;}}
+
+  .anchor-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--card-border);font-size:13px;} .anchor-row:last-child{border-bottom:none;}
+  .anchor-row .who{color:var(--txt2);} .anchor-row .who small{display:block;color:var(--txt3);font-size:11px;margin-top:2px;}
+  .anchor-row .rng{color:var(--txt);font-weight:600;font-family:monospace;white-space:nowrap;}
+  .anchor-row.bit3{background:var(--verde-soft);margin:8px -16px 0;padding:16px;border-radius:12px;border-bottom:none;}
+  .anchor-row.bit3 .who{color:var(--verde);font-weight:600;} .anchor-row.bit3 .rng{color:var(--verde);}
+
+  .grid2{display:flex;gap:14px;flex-wrap:wrap;}
+  .grid2 > .box{flex:1;min-width:230px;background:var(--card-2);border:1px solid var(--card-border);border-radius:14px;padding:20px 22px;transition:transform .3s var(--ease),border-color .3s var(--ease);}
+  .grid2 > .box:hover{transform:translateY(-3px);border-color:rgba(0,200,150,0.3);}
+  .mini-title{font-size:14.5px;font-weight:600;color:var(--txt);margin-bottom:7px;} .mini-title.verde{color:var(--verde);}
+  .mini-txt{font-size:12.5px;color:var(--txt2);line-height:1.55;}
+  .mini-txt span.br, .verdict span.br, p span.br{display:block;margin-top:6px;}  /* salto tras punto final, regla de espaciado */
+
+  .proof{background:linear-gradient(135deg, rgba(6,182,212,0.06), rgba(0,200,150,0.04));border:1px solid rgba(6,182,212,0.2);}
+  .proof-tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.28);border-radius:100px;padding:6px 15px;margin-bottom:16px;font-weight:600;}
+  .proof-list{list-style:none;}
+  .proof-list li{font-size:12.5px;color:#C8C8D2;padding-left:22px;position:relative;margin-bottom:8px;line-height:1.4;}
+  .proof-list li::before{content:"1º";position:absolute;left:0;top:0;font-size:9px;font-weight:700;color:var(--verde);background:var(--verde-soft);border:1px solid rgba(0,200,150,0.3);border-radius:5px;padding:1px 3px;line-height:1.3;}
+  .li-btn{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);color:var(--txt);border:1px solid var(--card-border);font-family:inherit;font-weight:600;font-size:13.5px;padding:12px 26px;border-radius:100px;text-decoration:none;letter-spacing:.2px;cursor:pointer;transition:background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);}
+  .li-btn:hover{background:#0A66C2;border-color:#0A66C2;color:#fff;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(10,102,194,0.7);}
+  .li-btn:active{transform:scale(.97);background:#004182;border-color:#004182;}
+  .webs-block{margin-top:24px;padding-top:22px;border-top:1px solid var(--card-border);text-align:center;}
+  .webs-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);margin-bottom:14px;font-weight:600;}
+  .webs-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .web-btn{display:inline-flex;align-items:center;font-family:inherit;font-weight:600;font-size:13px;padding:10px 20px;border-radius:100px;text-decoration:none;letter-spacing:.2px;cursor:pointer;background:rgba(255,255,255,0.04);color:var(--txt);border:1px solid var(--card-border);transition:background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);}
+  .web-verde:hover{background:var(--verde);border-color:var(--verde);color:var(--dark);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,200,150,0.65);}
+  .web-verde:active{transform:scale(.97);background:#00a87d;border-color:#00a87d;}
+  .web-morado:hover{background:var(--morado);border-color:var(--morado);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(139,92,246,0.65);}
+  .web-morado:active{transform:scale(.97);background:#7040e0;border-color:#7040e0;}
+  .web-soon{color:var(--txt3);border-style:dashed;cursor:default;font-weight:500;}
+  .web-soon:hover{border-color:rgba(0,200,150,0.4);color:var(--verde);}
+
+  .cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;}
+  .cond h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;font-weight:600;}
+  .cond p{font-size:12.5px;color:#C8C8D2;margin-bottom:0;} .cond strong{color:var(--txt);}
+  @media (max-width:560px){.cond-grid{grid-template-columns:1fr;}}
+
+  .closing{text-align:center;padding:40px 26px;margin-top:8px;background:linear-gradient(135deg, rgba(0,200,150,0.09), rgba(139,92,246,0.06));border:1px solid rgba(0,200,150,0.18);border-radius:22px;}
+  .closing h2{font-size:clamp(18px,3vw,22px);font-weight:600;line-height:1.35;margin-bottom:22px;max-width:92%;margin-left:auto;margin-right:auto;} .closing h2 .accent{color:var(--verde);}
+  .wa-btn{display:inline-block;background:var(--verde);color:var(--dark);font-weight:700;font-size:15px;padding:16px 38px;border-radius:100px;text-decoration:none;letter-spacing:.3px;transition:transform .18s var(--ease), box-shadow .18s var(--ease);}
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(0,200,150,0.55);} .wa-btn:active{transform:scale(.97);}
+  .closing .note{font-size:12px;color:var(--txt2);margin-top:16px;}
+  .pill{display:inline-block;font-size:10.5px;color:var(--morado);border:1px solid rgba(139,92,246,0.3);background:rgba(139,92,246,0.08);border-radius:100px;padding:4px 12px;letter-spacing:.5px;margin-bottom:12px;}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--txt3);border-top:1px solid var(--card-border);padding:24px 4px 0;margin-top:36px;letter-spacing:.4px;} .foot .sig b{color:var(--verde);font-weight:600;}
+
+  /* --- Ajustes de esta cotización --- */
+  .mini-txt span.br,.box span.br,.nums-warn span.br,.opt-tagline span.br{display:block;margin-top:6px;}
+  .opt.reco .opt-badge{background:var(--cyan);color:var(--dark);}
+  .opt-tagline{font-size:14px;line-height:1.6;color:#B4B4C2;padding-top:14px;}
+  .web-naranja:hover{background:#FE7E03;border-color:#FE7E03;color:var(--dark);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(254,126,3,0.65);}
+  .web-naranja:active{transform:scale(.97);background:#e06e00;border-color:#e06e00;}
+
+  /* Bloque de inversión */
+  .nums-total{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;
+        padding:26px;border-radius:16px;background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.26);}
+  .nums-info{flex:1 1 260px;min-width:0;}
+  .nums-name{font-size:17px;font-weight:600;color:var(--txt);margin-bottom:6px;}
+  .nums-desc{font-size:13px;line-height:1.6;color:var(--txt2);}
+  .nums-price-deal{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap;}
+  .nums-price-deal .final{font-size:clamp(34px,7vw,46px);font-weight:700;color:var(--verde);letter-spacing:-1.6px;line-height:1;}
+  .nums-price-deal small{font-size:11.5px;color:var(--verde);font-weight:600;letter-spacing:.5px;}
+  .nums-note{margin-top:22px;}
+  .nums-note p{font-size:14px;line-height:1.65;color:#C8C8D2;}
+  .nums-warn{padding:14px 16px;border-radius:12px;background:rgba(217,154,58,0.08);
+        border:1px solid rgba(217,154,58,0.26);font-size:13px;color:var(--txt2);}
+  @media(max-width:560px){ .nums-total{flex-direction:column;align-items:flex-start;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="topbar reveal">
+    <div>
+      <div class="logo"><span class="b3">Bit3</span><span class="io">io</span></div>
+      <div class="tagline">Actualización y Desarrollo Empresarial</div>
+    </div>
+    <div class="doc-tag">Propuesta de Maqueta Funcional<span class="big">Demin House</span></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="reveal" style="padding:0 4px 6px">
+    <div class="hero-kicker">Fase 2 · Proyecto académico</div>
+    <h1 class="hero">Ya tienen el diseño.<br><span class="accent">Falta que se pueda navegar.</span></h1>
+    <p class="hero-sub">Su prototipo de Figma convertido en una maqueta web real: HTML, CSS, JavaScript y Bootstrap, abriendo en el navegador, respondiendo en celular y lista para entregar.</p>
+    <div class="meta-line">
+      <div><b>Demin House</b>Fase 2 · Maqueta funcional</div>
+      <div><b>Entrega</b>Liga navegable + archivo ZIP</div>
+      <div><b>Diciembre 2026</b>Vigencia: 15 días naturales</div>
+    </div>
+  </div>
+
+  <div style="height:26px"></div>
+
+  <!-- VALIDACIÓN -->
+  <div class="card card-lead reveal">
+    <div class="section-label">Para el equipo de Demin House</div>
+    <p>La parte que normalmente atora un proyecto así ya la tienen resuelta: el prototipo de Fase 1 está hecho en Figma, las pantallas están pensadas y saben qué información va en cada una. Eso es el diseño, y es lo que más tiempo toma decidir.</p>
+    <p>Lo que sigue es otra cosa. Pasar un prototipo a código no es dibujar de nuevo las pantallas: es construirlas con la estructura de archivos que pide la rúbrica, con los componentes correctos de Bootstrap, con el JavaScript que la interfaz necesita y comprobando que todo se acomode en tres tamaños de pantalla distintos. <span class="verde">De eso nos encargamos nosotros.</span></p>
+  </div>
+
+  <!-- QUÉ PIDE LA RÚBRICA -->
+  <div class="sec-title reveal">Lo que pide el entregable</div>
+  <div class="card reveal">
+    <p class="assets-intro">Revisamos la rúbrica punto por punto. Esto es lo que se evalúa:</p>
+    <div class="grid2">
+      <div class="box">
+        <div class="mini-title verde">Estructura de archivos fija</div>
+        <div class="mini-txt">El proyecto tiene que entregarse con carpetas exactas: <strong>index.html</strong>, <strong>css/styles.css</strong>, <strong>js/app.js</strong> y <strong>img/</strong>, más un archivo HTML por cada vista.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Componentes de Bootstrap</div>
+        <div class="mini-txt">Navbar, cards, botones, formularios, tablas, alerts, modal, accordion u offcanvas, según lo que pida cada pantalla.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Datos de ejemplo</div>
+        <div class="mini-txt">La información va escrita directo en el HTML. Todavía no se conecta ninguna API: eso viene en una fase posterior.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">JavaScript básico</div>
+        <div class="mini-txt">Mostrar y ocultar información, cambiar contenido, responder a un botón, validar un dato y dejar lista la estructura para consumir la API más adelante.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Diseño responsivo</div>
+        <div class="mini-txt">Probado en computadora, tableta y celular: que el texto se lea, que los botones se vean, que las imágenes no se salgan y que el menú funcione.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Entrega en ZIP</div>
+        <div class="mini-txt">Todos los archivos empaquetados con la estructura de carpetas tal como la pide el profesor.</div>
+      </div>
+    </div>
+    <div class="verdict">
+      <p><span class="verde">En esta etapa no se evalúa que la aplicación funcione de verdad. Se evalúa que la interfaz esté bien construida.</span></p>
+      <p style="margin-bottom:0">Por eso el trabajo no es programar la app completa: es construir la maqueta navegable, bien armada y lista para que después se le conecte la información real.</p>
+    </div>
+  </div>
+
+  <!-- QUÉ SE CONSTRUYE -->
+  <div class="block-head reveal"><h3 class="block">Lo que vamos a <span class="accent">construir</span></h3></div>
+  <p class="block-sub reveal">Una maqueta de 5 a 6 vistas siguiendo su prototipo de Figma, publicada y empaquetada.</p>
+
+  <div class="opts">
+    <div class="opt reco reveal">
+      <div class="opt-badge">Pago único</div>
+      <div class="opt-left">
+        <div class="opt-tier">Fase 2 · Maqueta funcional</div>
+        <div class="opt-name">Demin House en HTML</div>
+        <div class="opt-price">$1,300 <small>MXN</small></div>
+        <div class="opt-pago">Pago único · No es mensualidad</div>
+        <div class="opt-tagline">Su Figma convertido en páginas que abren en el navegador, se navegan entre sí y se acomodan solas en celular.<span class="br">Lista para entregar y lista para que la siguiente fase le conecte los datos reales.</span></div>
+      </div>
+      <div class="opt-right"><ul>
+        <li><b>5 a 6 vistas construidas en HTML</b>, siguiendo lo más fiel posible el prototipo de Fase 1.</li>
+        <li><b>Bootstrap y CSS propio:</b> los componentes que pide la rúbrica, con estilo propio encima para que no se vea como plantilla genérica.</li>
+        <li><b>Datos de ejemplo</b> escritos en el HTML, para que cada pantalla muestre cómo se verá la información real.</li>
+        <li><b>JavaScript básico</b> donde la interfaz lo necesite, con la estructura preparada para consumir la API en la siguiente fase.</li>
+        <li><b>Diseño responsivo verificado</b> en los tres tamaños: computadora, tableta y celular.</li>
+        <li><b>Publicación en línea:</b> queda con una liga navegable que pueden abrir desde cualquier dispositivo y mostrar en clase. <span class="br">Sin costo de hosting ni de dominio.</span></li>
+        <li><b>Archivo ZIP</b> con la estructura de carpetas exacta que pide el entregable, listo para subir.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- LO QUE NO INCLUYE -->
+  <div class="card reveal" style="margin-top:16px;border-color:rgba(217,154,58,0.28)">
+    <div class="section-label" style="color:var(--ambar)">Lo que no incluye, para que no haya sorpresas</div>
+    <p>Prefiero decirlo de frente ahora y no cuando ya estén por entregar:</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box">
+        <div class="mini-title verde">El documento de evidencia</div>
+        <div class="mini-txt">Las capturas de pantalla y la descripción de cada vista las arma el equipo.<span class="br">Si lo quieren incluido, se cotiza aparte.</span></div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Conexión a API o backend</div>
+        <div class="mini-txt">Eso corresponde a una fase posterior del proyecto. Aquí la estructura queda preparada para recibirla, pero no se conecta.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Dominio propio y hosting de paga</div>
+        <div class="mini-txt">La maqueta se publica en un servicio gratuito, que es más que suficiente para un entregable académico.</div>
+      </div>
+      <div class="box">
+        <div class="mini-title verde">Cambios posteriores a la entrega</div>
+        <div class="mini-txt">Si el profesor pide algo que no estaba en la rúbrica, se revisa y se cotiza aparte.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVERSIÓN -->
+  <div class="sec-title reveal">Inversión</div>
+  <div class="card reveal nums">
+    <div class="nums-total">
+      <div class="nums-info">
+        <div class="nums-name">Maqueta funcional · Fase 2</div>
+        <div class="nums-desc">5 a 6 vistas en HTML, CSS, JavaScript y Bootstrap, responsivas, publicadas con liga navegable y entregadas en ZIP.</div>
+      </div>
+      <div class="nums-price-deal">
+        <span class="final">$1,300</span>
+        <small>MXN · pago único</small>
+      </div>
+    </div>
+    <div class="nums-note">
+      <p>No es mensualidad y no hay cargos recurrentes. Se paga una vez y el proyecto queda de ustedes: el código, los archivos y la liga.</p>
+      <p class="nums-warn" style="margin-top:16px">Esta cotización tiene vigencia de 15 días naturales.</p>
+    </div>
+  </div>
+
+  <!-- CONDICIONES -->
+  <div class="card reveal">
+    <div class="section-label">Condiciones</div>
+    <div class="cond-grid">
+      <div class="cond"><h4>Vigencia</h4><p><strong>15 días naturales</strong> desde la emisión.</p></div>
+      <div class="cond"><h4>Pago</h4><p>Pago único por transferencia. El trabajo arranca con el pago confirmado.</p></div>
+      <div class="cond"><h4>Lo que necesitamos de ustedes</h4><p>Acceso al <strong>Figma de Fase 1</strong> y la <strong>fecha límite</strong> del entregable, por escrito, antes de empezar.</p></div>
+      <div class="cond"><h4>Alcance</h4><p>Se entrega lo que pide la rúbrica. <strong>No se garantiza calificación.</strong></p></div>
+      <div class="cond"><h4>Propiedad</h4><p>El código y los archivos quedan <strong>a nombre del equipo</strong>. Son suyos para seguirlos usando en las siguientes fases.</p></div>
+      <div class="cond"><h4>Fases siguientes</h4><p>La conexión a API y la lógica de la aplicación se cotizan por separado cuando toque.</p></div>
+    </div>
+  </div>
+
+  <!-- TRABAJO VERIFICABLE -->
+  <div class="card reveal proof">
+    <div class="proof-tag">Trabajo verificable</div>
+    <p style="font-size:13.5px;margin-bottom:18px">No son promesas. Estos sitios están en línea ahora mismo y los pueden abrir desde aquí.</p>
+    <div class="webs-block" style="margin-top:0">
+      <div class="webs-label">Sitios desarrollados por mí</div>
+      <div class="webs-row">
+        <a href="https://galahr.com" class="web-btn web-morado" target="_blank" rel="noopener">galahr.com</a>
+        <a href="https://bit3io.com" class="web-btn web-verde" target="_blank" rel="noopener">bit3io.com</a>
+        <a href="https://drjacky.mx" class="web-btn web-verde" target="_blank" rel="noopener">drjacky.mx</a>
+        <a href="https://mesondelta.com" class="web-btn web-naranja" target="_blank" rel="noopener">mesondelta.com</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:22px">
+      <a href="https://www.linkedin.com/in/valent%C3%ADn-blas-bb2282254/" class="li-btn" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:8px"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        Ver en LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <!-- CIERRE -->
+  <div class="closing reveal">
+    <h2>El diseño ya está.<br>Lo que falta es <span class="accent">verlo funcionando.</span></h2>
+    <a href="https://wa.link/g6vusu" class="wa-btn">Confirmar por WhatsApp</a>
+    <div class="note">Cualquier duda o ajuste, estamos a un mensaje.</div>
+  </div>
+
+  <div class="foot reveal">
+    <div class="sig">Valentín Blas · <b>Bit3io</b> — Actualización y Desarrollo Empresarial</div>
+    <div>Bit3io · 2026</div>
+  </div>
+
+</div>
+
+<script>
+  // Reveal on scroll con stagger — NO tocar
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        setTimeout(()=>el.classList.add('in'), Math.min(i*40, 120));
+        io.unobserve(el);
+      }
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
