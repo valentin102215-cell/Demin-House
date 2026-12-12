@@ -39,7 +39,7 @@
      Esta linea le dice a Google y a las IAs que NO indexen ni guarden esta pagina. NO BORRAR. -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
-<title>Propuesta de Maqueta Funcional — Demin House | Bit3io</title>
+<title>Propuesta Entregable 4 — Demin House | Bit3io</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -195,20 +195,26 @@
   .closing .note{font-size:12px;color:var(--txt2);margin-top:16px;}
   .pill{display:inline-block;font-size:10.5px;color:var(--morado);border:1px solid rgba(139,92,246,0.3);background:rgba(139,92,246,0.08);border-radius:100px;padding:4px 12px;letter-spacing:.5px;margin-bottom:12px;}
   .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--txt3);border-top:1px solid var(--card-border);padding:24px 4px 0;margin-top:36px;letter-spacing:.4px;} .foot .sig b{color:var(--verde);font-weight:600;}
-
   /* --- Ajustes de esta cotización --- */
-  .mini-txt span.br,.box span.br,.nums-warn span.br,.opt-tagline span.br{display:block;margin-top:6px;}
+  .mini-txt span.br,.box span.br,.nums-warn span.br,.opt-tagline span.br,.opt-right span.br{display:block;margin-top:6px;}
   .opt.reco .opt-badge{background:var(--cyan);color:var(--dark);}
   .opt-tagline{font-size:14px;line-height:1.6;color:#B4B4C2;padding-top:14px;}
   .web-naranja:hover{background:#FE7E03;border-color:#FE7E03;color:var(--dark);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(254,126,3,0.65);}
   .web-naranja:active{transform:scale(.97);background:#e06e00;border-color:#e06e00;}
 
+  /* Lista de frentes de trabajo */
+  .nums-row{display:flex;align-items:flex-start;gap:18px;padding:18px 0;border-bottom:1px solid var(--card-border);}
+  .nums-step{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        font-size:13px;font-weight:700;color:var(--verde);background:rgba(0,200,150,0.1);
+        border:1px solid rgba(0,200,150,0.3);margin-top:1px;}
+  .nums-info{flex:1 1 auto;min-width:0;}
+  .nums-name{font-size:16px;font-weight:600;color:var(--txt);margin-bottom:5px;}
+  .nums-desc{font-size:13.5px;line-height:1.65;color:var(--txt2);}
+
   /* Bloque de inversión */
   .nums-total{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;
         padding:26px;border-radius:16px;background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.26);}
-  .nums-info{flex:1 1 260px;min-width:0;}
-  .nums-name{font-size:17px;font-weight:600;color:var(--txt);margin-bottom:6px;}
-  .nums-desc{font-size:13px;line-height:1.6;color:var(--txt2);}
+  .nums-total .nums-info{flex:1 1 260px;}
   .nums-price-deal{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap;}
   .nums-price-deal .final{font-size:clamp(34px,7vw,46px);font-weight:700;color:var(--verde);letter-spacing:-1.6px;line-height:1;}
   .nums-price-deal small{font-size:11.5px;color:var(--verde);font-weight:600;letter-spacing:.5px;}
@@ -216,6 +222,19 @@
   .nums-note p{font-size:14px;line-height:1.65;color:#C8C8D2;}
   .nums-warn{padding:14px 16px;border-radius:12px;background:rgba(217,154,58,0.08);
         border:1px solid rgba(217,154,58,0.26);font-size:13px;color:var(--txt2);}
+
+  /* Referidos */
+  .deal{padding:38px 36px 34px;border:1.5px solid var(--verde);
+        background:linear-gradient(140deg, rgba(0,200,150,0.14), rgba(139,92,246,0.07));
+        box-shadow:0 18px 50px -22px rgba(0,200,150,0.55);}
+  .deal-tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dark);
+            background:var(--verde);border-radius:100px;padding:7px 18px;margin-bottom:18px;font-weight:700;}
+  .deal .deal-strong{font-size:clamp(17px,2.6vw,21px);font-weight:600;color:var(--txt);line-height:1.5;margin:4px 0 18px;}
+  .ref-list{list-style:none;}
+  .ref-list li{font-size:14.5px;color:#C8C8D2;padding-left:22px;position:relative;margin-bottom:11px;line-height:1.5;}
+  .ref-list li:last-child{margin-bottom:0;}
+  .ref-list li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;
+        background:var(--verde);box-shadow:0 0 8px rgba(0,200,150,0.6);}
   @media(max-width:560px){ .nums-total{flex-direction:column;align-items:flex-start;} }
 </style>
 </head>
@@ -228,18 +247,18 @@
       <div class="logo"><span class="b3">Bit3</span><span class="io">io</span></div>
       <div class="tagline">Actualización y Desarrollo Empresarial</div>
     </div>
-    <div class="doc-tag">Propuesta de Maqueta Funcional<span class="big">Demin House</span></div>
+    <div class="doc-tag">Propuesta Entregable 4<span class="big">Demin House</span></div>
   </div>
 
   <!-- HERO -->
   <div class="reveal" style="padding:0 4px 6px">
-    <div class="hero-kicker">Fase 2 · Proyecto académico</div>
-    <h1 class="hero">Ya tienen el diseño.<br><span class="accent">Falta que se pueda navegar.</span></h1>
-    <p class="hero-sub">Su prototipo de Figma convertido en una maqueta web real: HTML, CSS, JavaScript y Bootstrap, abriendo en el navegador, respondiendo en celular y lista para entregar.</p>
+    <div class="hero-kicker">Entregable 4 · Integración con servicios RESTful</div>
+    <h1 class="hero">La maqueta ya está de pie.<br><span class="accent">Ahora hay que conectarla.</span></h1>
+    <p class="hero-sub">Pasar de pantallas con datos escritos a mano a una aplicación que consulta un servicio externo, procesa la respuesta y la muestra en vivo. Con los errores controlados y las pruebas documentadas.</p>
     <div class="meta-line">
-      <div><b>Demin House</b>Fase 2 · Maqueta funcional</div>
-      <div><b>Entrega</b>Liga navegable + archivo ZIP</div>
-      <div><b>Diciembre 2026</b>Vigencia: 15 días naturales</div>
+      <div><b>Demin House</b>Entregable 4 · Fase 3</div>
+      <div><b>Entrega</b>ZIP ejecutable + liga navegable</div>
+      <div><b>Diciembre 2026</b>Propuesta de desarrollo</div>
     </div>
   </div>
 
@@ -248,92 +267,87 @@
   <!-- VALIDACIÓN -->
   <div class="card card-lead reveal">
     <div class="section-label">Para el equipo de Demin House</div>
-    <p>La parte que normalmente atora un proyecto así ya la tienen resuelta: el prototipo de Fase 1 está hecho en Figma, las pantallas están pensadas y saben qué información va en cada una. Eso es el diseño, y es lo que más tiempo toma decidir.</p>
-    <p>Lo que sigue es otra cosa. Pasar un prototipo a código no es dibujar de nuevo las pantallas: es construirlas con la estructura de archivos que pide la rúbrica, con los componentes correctos de Bootstrap, con el JavaScript que la interfaz necesita y comprobando que todo se acomode en tres tamaños de pantalla distintos. <span class="verde">De eso nos encargamos nosotros.</span></p>
+    <p>En el Entregable 3 construimos las pantallas sobre su prototipo de Figma, con la estructura de archivos que pedía la rúbrica y datos de ejemplo escritos en el HTML. Esa base queda y se aprovecha completa.</p>
+    <p>Este entregable es un trabajo distinto. <span class="verde">No se tocan las pantallas: se construye una capa nueva debajo de ellas.</span> Una capa que sale a internet a pedir información real, la recibe en JSON, la interpreta, la convierte en elementos que aparecen en la página y responde bien cuando algo falla. En el Entregable 3 la información ya estaba ahí; aquí hay que ir por ella.</p>
   </div>
 
-  <!-- QUÉ PIDE LA RÚBRICA -->
+  <!-- LA RÚBRICA -->
   <div class="sec-title reveal">Lo que pide el entregable</div>
   <div class="card reveal">
-    <p class="assets-intro">Revisamos la rúbrica punto por punto. Esto es lo que se evalúa:</p>
+    <p class="assets-intro">Revisamos la rúbrica completa. Esto es lo que se evalúa:</p>
     <div class="grid2">
       <div class="box">
-        <div class="mini-title verde">Estructura de archivos fija</div>
-        <div class="mini-txt">El proyecto tiene que entregarse con carpetas exactas: <strong>index.html</strong>, <strong>css/styles.css</strong>, <strong>js/app.js</strong> y <strong>img/</strong>, más un archivo HTML por cada vista.</div>
+        <div class="mini-title verde">Consulta real a un servicio RESTful</div>
+        <div class="mini-txt">La información tiene que pedirse desde JavaScript con <strong>fetch()</strong> y procesarse en formato JSON.<span class="br">La rúbrica es explícita: no vale copiar a mano los resultados de la API dentro del HTML.</span></div>
       </div>
       <div class="box">
-        <div class="mini-title verde">Componentes de Bootstrap</div>
-        <div class="mini-txt">Navbar, cards, botones, formularios, tablas, alerts, modal, accordion u offcanvas, según lo que pida cada pantalla.</div>
+        <div class="mini-title verde">Información mostrada en vivo</div>
+        <div class="mini-txt">Los elementos de la página se crean y se actualizan desde JavaScript a partir de lo que devuelve el servicio, no desde el HTML.</div>
       </div>
       <div class="box">
-        <div class="mini-title verde">Datos de ejemplo</div>
-        <div class="mini-txt">La información va escrita directo en el HTML. Todavía no se conecta ninguna API: eso viene en una fase posterior.</div>
+        <div class="mini-title verde">Interactividad real</div>
+        <div class="mini-txt">Buscar, filtrar, seleccionar, consultar detalles, modificar cantidades, calcular importes y validar formularios, según lo que pida el caso de negocio.</div>
       </div>
       <div class="box">
-        <div class="mini-title verde">JavaScript básico</div>
-        <div class="mini-txt">Mostrar y ocultar información, cambiar contenido, responder a un botón, validar un dato y dejar lista la estructura para consumir la API más adelante.</div>
+        <div class="mini-title verde">Siete casos de error controlados</div>
+        <div class="mini-txt">Servicio caído, error 404, búsqueda sin resultados, respuesta incompleta, campos vacíos, valores incorrectos e información que no se recupera.<span class="br">Y con mensajes que el usuario entienda: la rúbrica dice que no basta con mostrarlos en la consola.</span></div>
       </div>
       <div class="box">
-        <div class="mini-title verde">Diseño responsivo</div>
-        <div class="mini-txt">Probado en computadora, tableta y celular: que el texto se lea, que los botones se vean, que las imágenes no se salgan y que el menú funcione.</div>
+        <div class="mini-title verde">Responsivo verificado en cuatro anchos</div>
+        <div class="mini-txt">sm, md, lg y por debajo de 576 px, con una lista de ocho puntos que revisar en cada uno.</div>
       </div>
       <div class="box">
-        <div class="mini-title verde">Entrega en ZIP</div>
-        <div class="mini-txt">Todos los archivos empaquetados con la estructura de carpetas tal como la pide el profesor.</div>
+        <div class="mini-title verde">Evidencia y documentación</div>
+        <div class="mini-txt">Tabla de pruebas funcionales, capturas en los tres breakpoints y el documento de aspectos técnicos.<span class="br">Esta parte la cubre el equipo. Aquí se entrega la aplicación lista para documentarse.</span></div>
       </div>
-    </div>
-    <div class="verdict">
-      <p><span class="verde">En esta etapa no se evalúa que la aplicación funcione de verdad. Se evalúa que la interfaz esté bien construida.</span></p>
-      <p style="margin-bottom:0">Por eso el trabajo no es programar la app completa: es construir la maqueta navegable, bien armada y lista para que después se le conecte la información real.</p>
     </div>
   </div>
 
   <!-- QUÉ SE CONSTRUYE -->
   <div class="block-head reveal"><h3 class="block">Lo que vamos a <span class="accent">construir</span></h3></div>
-  <p class="block-sub reveal">Una maqueta de 5 a 6 vistas siguiendo su prototipo de Figma, publicada y empaquetada.</p>
+  <p class="block-sub reveal">Seis frentes de trabajo, en este orden.</p>
 
-  <div class="opts">
-    <div class="opt reco reveal">
-      <div class="opt-badge">Pago único</div>
-      <div class="opt-left">
-        <div class="opt-tier">Fase 2 · Maqueta funcional</div>
-        <div class="opt-name">Demin House en HTML</div>
-        <div class="opt-price">$1,300 <small>MXN</small></div>
-        <div class="opt-pago">Pago único · No es mensualidad</div>
-        <div class="opt-tagline">Su Figma convertido en páginas que abren en el navegador, se navegan entre sí y se acomodan solas en celular.<span class="br">Lista para entregar y lista para que la siguiente fase le conecte los datos reales.</span></div>
+  <div class="card reveal nums">
+    <div class="nums-row">
+      <div class="nums-step">1</div>
+      <div class="nums-info">
+        <div class="nums-name">Capa de datos</div>
+        <div class="nums-desc">El archivo que habla con el servicio externo: la consulta con <strong>fetch</strong>, el control de fallas con <strong>try/catch</strong>, un tiempo de espera para que la aplicación no se quede colgada si el servicio tarda, y una caché para no volver a pedir lo mismo en cada clic.</div>
       </div>
-      <div class="opt-right"><ul>
-        <li><b>5 a 6 vistas construidas en HTML</b>, siguiendo lo más fiel posible el prototipo de Fase 1.</li>
-        <li><b>Bootstrap y CSS propio:</b> los componentes que pide la rúbrica, con estilo propio encima para que no se vea como plantilla genérica.</li>
-        <li><b>Datos de ejemplo</b> escritos en el HTML, para que cada pantalla muestre cómo se verá la información real.</li>
-        <li><b>JavaScript básico</b> donde la interfaz lo necesite, con la estructura preparada para consumir la API en la siguiente fase.</li>
-        <li><b>Diseño responsivo verificado</b> en los tres tamaños: computadora, tableta y celular.</li>
-        <li><b>Publicación en línea:</b> queda con una liga navegable que pueden abrir desde cualquier dispositivo y mostrar en clase. <span class="br">Sin costo de hosting ni de dominio.</span></li>
-        <li><b>Archivo ZIP</b> con la estructura de carpetas exacta que pide el entregable, listo para subir.</li>
-      </ul></div>
     </div>
-  </div>
-
-  <!-- LO QUE NO INCLUYE -->
-  <div class="card reveal" style="margin-top:16px;border-color:rgba(217,154,58,0.28)">
-    <div class="section-label" style="color:var(--ambar)">Lo que no incluye, para que no haya sorpresas</div>
-    <p>Prefiero decirlo de frente ahora y no cuando ya estén por entregar:</p>
-    <div class="grid2" style="margin-top:16px">
-      <div class="box">
-        <div class="mini-title verde">El documento de evidencia</div>
-        <div class="mini-txt">Las capturas de pantalla y la descripción de cada vista las arma el equipo.<span class="br">Si lo quieren incluido, se cotiza aparte.</span></div>
+    <div class="nums-row">
+      <div class="nums-step">2</div>
+      <div class="nums-info">
+        <div class="nums-name">Pintar los resultados en pantalla</div>
+        <div class="nums-desc">Que lo que devuelve el servicio se convierta en elementos visibles dentro del <strong>cotizador</strong> y de la <strong>solicitud</strong>, creados y actualizados desde JavaScript.</div>
       </div>
-      <div class="box">
-        <div class="mini-title verde">Conexión a API o backend</div>
-        <div class="mini-txt">Eso corresponde a una fase posterior del proyecto. Aquí la estructura queda preparada para recibirla, pero no se conecta.</div>
+    </div>
+    <div class="nums-row">
+      <div class="nums-step">3</div>
+      <div class="nums-info">
+        <div class="nums-name">Los siete casos de error</div>
+        <div class="nums-desc">Cada uno con su alerta visible dentro de la página, no solo un mensaje en la consola. Incluye los estados de "cargando" y "sin resultados".</div>
       </div>
-      <div class="box">
-        <div class="mini-title verde">Dominio propio y hosting de paga</div>
-        <div class="mini-txt">La maqueta se publica en un servicio gratuito, que es más que suficiente para un entregable académico.</div>
+    </div>
+    <div class="nums-row">
+      <div class="nums-step">4</div>
+      <div class="nums-info">
+        <div class="nums-name">La interactividad que falta</div>
+        <div class="nums-desc">Completar los eventos, validaciones y cálculos que la rúbrica pide y que todavía no existen en la maqueta.</div>
       </div>
-      <div class="box">
-        <div class="mini-title verde">Cambios posteriores a la entrega</div>
-        <div class="mini-txt">Si el profesor pide algo que no estaba en la rúbrica, se revisa y se cotiza aparte.</div>
+    </div>
+    <div class="nums-row">
+      <div class="nums-step">5</div>
+      <div class="nums-info">
+        <div class="nums-name">Verificación responsiva ampliada</div>
+        <div class="nums-desc">Sumar sm y lg a lo que ya se había revisado, con la lista de ocho puntos de la rúbrica en cada ancho.</div>
+      </div>
+    </div>
+    <div class="nums-row" style="border-bottom:none">
+      <div class="nums-step">6</div>
+      <div class="nums-info">
+        <div class="nums-name">Entrega</div>
+        <div class="nums-desc">ZIP que corre descomprimido sin depender de rutas locales, publicación en GitHub Pages, pull request en el repo y bitácora del trabajo.</div>
       </div>
     </div>
   </div>
@@ -343,37 +357,51 @@
   <div class="card reveal nums">
     <div class="nums-total">
       <div class="nums-info">
-        <div class="nums-name">Maqueta funcional · Fase 2</div>
-        <div class="nums-desc">5 a 6 vistas en HTML, CSS, JavaScript y Bootstrap, responsivas, publicadas con liga navegable y entregadas en ZIP.</div>
+        <div class="nums-name">Entregable 4 · Integración RESTful</div>
+        <div class="nums-desc">Capa de datos, información en vivo, siete casos de error, interactividad, verificación responsiva y entrega.</div>
       </div>
       <div class="nums-price-deal">
-        <span class="final">$1,300</span>
+        <span class="final">$2,500</span>
         <small>MXN · pago único</small>
       </div>
     </div>
     <div class="nums-note">
-      <p>No es mensualidad y no hay cargos recurrentes. Se paga una vez y el proyecto queda de ustedes: el código, los archivos y la liga.</p>
-      <p class="nums-warn" style="margin-top:16px">Esta cotización tiene vigencia de 15 días naturales.</p>
+      <p>Pago único, sin cargos recurrentes. El código, los archivos y la liga quedan de ustedes.</p>
     </div>
+  </div>
+
+  <!-- REFERIDOS -->
+  <div class="sec-title reveal">Programa de referidos</div>
+  <div class="card reveal deal">
+    <div class="deal-tag">Programa de referidos</div>
+    <p class="deal-strong">Por cada persona o negocio que nos refieras y que contrate un proyecto, se te acredita el 10% del valor de ese proyecto.</p>
+    <ul class="ref-list">
+      <li>El crédito se aplica cuando el cliente referido realiza su primer pago.</li>
+      <li>Se descuenta de tu siguiente pago. Si el crédito es mayor que ese pago, el saldo pasa al siguiente.</li>
+      <li>Ya aplica para ti: la fase anterior está pagada.</li>
+      <li>Cuenta igual si el proyecto es comercial o académico.</li>
+      <li>Sin límite de referidos.</li>
+    </ul>
   </div>
 
   <!-- CONDICIONES -->
   <div class="card reveal">
     <div class="section-label">Condiciones</div>
     <div class="cond-grid">
-      <div class="cond"><h4>Vigencia</h4><p><strong>15 días naturales</strong> desde la emisión.</p></div>
       <div class="cond"><h4>Pago</h4><p>Pago único por transferencia. El trabajo arranca con el pago confirmado.</p></div>
-      <div class="cond"><h4>Lo que necesitamos de ustedes</h4><p>Acceso al <strong>Figma de Fase 1</strong> y la <strong>fecha límite</strong> del entregable, por escrito, antes de empezar.</p></div>
-      <div class="cond"><h4>Alcance</h4><p>Se entrega lo que pide la rúbrica. <strong>No se garantiza calificación.</strong></p></div>
-      <div class="cond"><h4>Propiedad</h4><p>El código y los archivos quedan <strong>a nombre del equipo</strong>. Son suyos para seguirlos usando en las siguientes fases.</p></div>
-      <div class="cond"><h4>Fases siguientes</h4><p>La conexión a API y la lógica de la aplicación se cotizan por separado cuando toque.</p></div>
+      <div class="cond"><h4>Lo que necesitamos de ustedes</h4><p>La <strong>fecha límite</strong> del entregable, por escrito, antes de empezar.</p></div>
+      <div class="cond"><h4>Alcance</h4><p>Se entrega la aplicación funcionando según la rúbrica. <strong>No se garantiza calificación.</strong></p></div>
+      <div class="cond"><h4>No incluye la evidencia</h4><p>La tabla de pruebas, las capturas y el <strong>documento de aspectos técnicos</strong> los arma el equipo.</p></div>
+      <div class="cond"><h4>No incluye</h4><p>Servidor propio, base de datos ni sistema de autenticación. La rúbrica no los pide.</p></div>
+      <div class="cond"><h4>La presentación</h4><p>La demostración frente al docente la hace el equipo. Se entrega la aplicación funcionando y lista para demostrarse.</p></div>
+      <div class="cond"><h4>Propiedad</h4><p>El código y los archivos quedan <strong>a nombre del equipo</strong>.</p></div>
     </div>
   </div>
 
   <!-- TRABAJO VERIFICABLE -->
   <div class="card reveal proof">
     <div class="proof-tag">Trabajo verificable</div>
-    <p style="font-size:13.5px;margin-bottom:18px">No son promesas. Estos sitios están en línea ahora mismo y los pueden abrir desde aquí.</p>
+    <p style="font-size:13.5px;margin-bottom:18px">Más allá del Entregable 3 que ya conocen, estos sitios están en línea ahora mismo.</p>
     <div class="webs-block" style="margin-top:0">
       <div class="webs-label">Sitios desarrollados por mí</div>
       <div class="webs-row">
@@ -393,7 +421,7 @@
 
   <!-- CIERRE -->
   <div class="closing reveal">
-    <h2>El diseño ya está.<br>Lo que falta es <span class="accent">verlo funcionando.</span></h2>
+    <h2>Las pantallas ya están.<br>Falta que <span class="accent">traigan información de verdad.</span></h2>
     <a href="https://wa.link/g6vusu" class="wa-btn">Confirmar por WhatsApp</a>
     <div class="note">Cualquier duda o ajuste, estamos a un mensaje.</div>
   </div>
